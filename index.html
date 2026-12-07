@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>XIHE CORE | 一站式 AI 模型 API 平台</title>
+    <link rel="stylesheet" href="css/style.css">
+<!--
+<style>
+</style>
+-->
+<base target="_blank">
+</head>
+<body>
+  <!-- 科技感动态背景 -->
+  <canvas id="tech-canvas" style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; background-color: #0d1117;"></canvas>
+
+  <!-- 下面是你原本的页面内容 -->
+  <div class="marquee">...</div>
+</body>
+<body>
+
+<nav>
+  <div class="container nav-inner">
+   <!-- <div class="logo"><div class="logo-icon">⚡</div>DaoCloud</div> -->
+    <div class="logo"><img src="image/logo.svg" alt="DaoCloud logo"></div>
+    <div class="nav-links">
+      <a href="#models">模型广场</a>
+      <a href="#pricing">价格对比</a>
+      <a href="https://docs.daocloud.io/dce/">产品文档</a>
+      <a href="#faq">常见问题</a>
+    </div>
+    <div class="nav-actions">
+      <a class="btn btn-primary" href="https://1.demo.daocloud.cn/">登录</a>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="hero">
+  <div class="container">
+
+    <div class="badge">你的领先国产AI4S词元平台</div>
+
+    <h1>一个入口<br>探索<span>所有 AI 模型</span></h1>
+    <p>DaoCloud 是一站式 AI 模型 API 平台。兼容 OpenAI SDK，统一接入 <span style="color:red">可接入厂商</span><!--</p><p clor="ff0000"></p><p>--> 等厂商模型，集中管理 Key、用量与费用。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary btn-lg" href="#models">浏览模型广场 →</a>
+      <a class="btn btn-outline btn-lg" href="#docs">查看接入示例</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num"><em>300</em>+</div><div class="label">可用模型</div></div>
+      <div class="hero-stat"><div class="num">99.<em>9</em>%</div><div class="label">服务可用性</div></div>
+      <div class="hero-stat"><div class="num"><em>50</em>ms</div><div class="label">平均网关延迟</div></div>
+      <div class="hero-stat"><div class="num"><em>10万</em>+</div><div class="label">开发者选择</div></div>
+    </div>
+  </div>
+  <br>
+  <br>
+
+
+
+  <!-- 外层：确保无论屏幕多宽，都在正中间 -->
+<div class="w-full flex justify-center my-10">
+  <!-- 限制框：限制最大宽度并带有渐隐 -->
+  <div class="marquee" aria-label="应用场景展示">
+    <div class="marquee-track">
+      <!-- 只需写一份 8 个图片 -->
+      <img src="image/kimi.svg" alt="kimi"><img src="image/deepseek.svg" alt="deepseek">
+      <img src="image/zhipu.svg" alt="zhipu"><img src="image/minimax.svg" alt="minimax">
+      <img src="image/qwen.svg" alt="qwen"><img src="image/hunyuan.svg" alt="hunyuan">
+      <img src="image/doubao.svg" alt="doubao"><img src="image/step.svg" alt="step">
+    </div>
+  </div>
+</div>
+  <script src="json/marquee.js"></script>
+  <!-- 无限滚动图片展示条
+<div class="marquee" aria-label="应用场景展示">
+  <div class="marquee-track">
+    <img src="image/kimi.svg" alt="kimi"><img src="image/deepseek.svg" alt="deepseek">
+    <img src="image/zhipu.svg" alt="zhipu"><img src="image/minimax.svg" alt="minimax">
+    <img src="image/qwen.svg" alt="qwen"><img src="image/hunyuan.svg" alt="hunyuan">
+    <img src="image/doubao.svg" alt="doubao"><img src="image/step.svg" alt="step">
+
+    <img src="image/kimi.svg" alt="kimi"><img src="image/deepseek.svg" alt="deepseek">
+    <img src="image/zhipu.svg" alt="zhipu"><img src="image/minimax.svg" alt="minimax">
+    <img src="image/qwen.svg" alt="qwen"><img src="image/hunyuan.svg" alt="hunyuan">
+    <img src="image/doubao.svg" alt="doubao"><img src="image/step.svg" alt="step">
+
+  </div>
+</div>
+ -->
+</header>
+
+<!-- 模型卡片 -->
+<section id="models">
+  <div class="container">
+    <div class="section-head">
+      <h2>热门模型</h2>
+      <p>集中查看模型能力、上下文与价格，为业务选择合适的模型</p>
+    </div>
+    <div class="model-grid" id="modelGrid"></div>
+  </div>
+</section>
+
+<!-- 价格表 -->
+<section id="pricing" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-head">
+      <h2>模型价格一览</h2>
+      <p>按 百万 Token 计费，价格透明，缓存读取最低 0.01 元</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>厂商</th><th>模型</th><th>输入 / 百万 Token</th><th>输出 / 百万 Token</th><th>缓存读取 / 百万 Token</th></tr>
+        </thead>
+        <tbody id="priceBody"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 接入示例 -->
+<section id="docs" class="code-section">
+  <div class="container">
+    <div>
+      <h2 style="font-size: 32px; margin-bottom: 14px;">沿用现有 SDK，<br>快速接入模型</h2>
+      <p style="color: var(--text-2); font-size: 15px;"><span style="color:#ff0000">使用 OpenAI SDK 时，替换 Base URL 和 API Key，</span>
+        再指定模型名称即可调用DaoCloud；其他语言可参考对应代码示例。</p>
+      <div class="feature-list">
+        <div class="feature-item">
+          <div class="feature-icon">🔗</div>
+          <div><h4>统一接入多家模型</h4><p>通过网关接入不同厂商的模型，减少重复对接，方便按需求切换。</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">💳</div>
+          <div><h4>对比价格与能力</h4><p>集中查看模型价格、功能和可用状态，选型一目了然。</p></div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">👥</div>
+          <div><h4>团队协作与交付</h4><p>集中管理 API Key 和调用费用，按项目与客户安排接入。</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="code-panel">
+      <div class="code-tabs">
+        <div class="code-tab active" data-lang="py">Python</div>
+        <div class="code-tab" data-lang="ts">TypeScript</div>
+        <div class="code-tab" data-lang="curl">cURL</div>
+      </div>
+      <div class="code-body">
+<pre class="active" data-lang="py"><span class="kw">from</span> openai <span class="kw">import</span> OpenAI
+
+client = OpenAI(
+    base_url=<span class="str">"https://api.tokenflow.cn/v1"</span>,
+    api_key=<span class="str">"sk-xxxxxxxx"</span>,  <span class="cm"># 从工作台获取</span>
+)
+
+resp = client.chat.completions.create(
+    model=<span class="str">"deepseek-v4-pro"</span>,
+    messages=[{<span class="str">"role"</span>: <span class="str">"user"</span>,
+               <span class="str">"content"</span>: <span class="str">"帮我优化这段代码"</span>}],
+)
+<span class="fn">print</span>(resp.choices[0].message.content)</pre>
+<pre data-lang="ts"><span class="kw">import</span> { OpenAI } <span class="kw">from</span> <span class="str">"openai"</span>;
+
+<span class="kw">const</span> client = <span class="kw">new</span> <span class="fn">OpenAI</span>({
+  baseURL: <span class="str">'https://api.tokenflow.cn/v1'</span>,
+  apiKey: process.env.TOKENFLOW_API_KEY,
+});
+
+<span class="kw">const</span> response = <span class="kw">await</span> client.chat.completions.<span class="fn">create</span>({
+  model: <span class="str">'deepseek-v4-pro'</span>,
+  messages: [{ role: <span class="str">'user'</span>, content: <span class="str">'Optimize this logic.'</span> }],
+});
+console.<span class="fn">log</span>(response.choices[0].message.content);</pre>
+<pre data-lang="curl"><span class="fn">curl</span> https://api.tokenflow.cn/v1/chat/completions \
+  -H <span class="str">"Authorization: Bearer sk-xxxxxxxx"</span> \
+  -H <span class="str">"Content-Type: application/json"</span> \
+  -d <span class="str">'{
+    "model": "deepseek-v4-pro",
+    "messages": [
+      {"role": "user", "content": "你好"}
+    ]
+  }'</span></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 三步 -->
+<section style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-head">
+      <h2>三步完成首次 API 调用</h2>
+      <p>创建工作空间、充值余额并生成 API Key，发起第一次请求</p>
+    </div>
+    <div class="steps">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h4>创建工作空间</h4>
+        <p>为个人或团队创建 CouCloud 工作空间，支持<span style="color:#ff0000">邮箱 / Google 一键注册。</span></p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h4>充值账户余额</h4>
+        <p>为账户充值后即可按需调用平台支持的全部模型，支持<span style="color:#ff0000">XXXX/XXXX/XXXX档位。</span></p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h4>创建 API Key</h4>
+        <p>创建 API Key，并在应用中配置 API 地址和模型名称，即可开始接入。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 用户评价 -->
+<section>
+  <div class="container">
+    <div class="section-head">
+      <h2>开发者怎么说</h2>
+      <p><span style="color:#ff0000">吹牛逼,比如: </span></p>
+      <p>10 万+ 开发者和团队选择 DaoCloud</p>
+    </div>
+    <div class="testis">
+      <div class="testi-card">
+        <div class="quote">"我们保留了原有的 OpenAI 评测代码，通过 TokenFlow 就能测试多家厂商的模型，零迁移成本。"</div>
+        <div class="testi-who">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#4f7cff,#2dd4a7)">陈</div>
+          <div><div class="n">David Chen</div><div class="r">Northstar AI 平台负责人</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote">"模型价格、接口和能力都能放在一起比较，选型方便多了，上线前也更容易判断是否适合业务。"</div>
+        <div class="testi-who">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#7c5cff,#ff6b9d)">林</div>
+          <div><div class="n">Sarah Lin</div><div class="r">AI 基础设施工程师</div></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="quote">"客户需要接入不同厂商的模型时，我们通过 TokenFlow 统一对接，减少重复开发，更快完成交付。"</div>
+        <div class="testi-who">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#2dd4a7,#4f7cff)">王</div>
+          <div><div class="n">Marcus Wang</div><div class="r">RelayWorks 创始人</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background: var(--bg-2);">
+  <div class="container">
+    <div class="section-head">
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">为什么选择 DaoCloud，而不是分别对接模型厂商？<span class="arrow">▾</span></div>
+        <div class="faq-a"><p>你可以在 DaoCloud 选择不同厂商的模型，集中管理 API Key、用量和费用，减少分别对接和维护多套接口的工作。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">现有的 OpenAI SDK 代码还能继续使用吗？<span class="arrow">▾</span></div>
+        <div class="faq-a"><p>可以。使用兼容 OpenAI 的接口时，替换 Base URL 和 API Key，并指定支持的模型名称即可；不同接口的调用方式请参考接入文档。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">团队如何管理多个项目的模型接入？<span class="arrow">▾</span></div>
+        <div class="faq-a"><p>团队可以集中管理模型接入与费用，为不同项目配置独立的 API Key，并根据业务或客户需求灵活选择模型。</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">如何充值和查看费用？<span class="arrow">▾</span></div>
+        <div class="faq-a"><p>在工作台为账户充值后即可调用模型，费用按所用模型和请求类型计算，用量与支出均可在工作台实时查看。</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta">
+      <h2>现在开始，统一接入所有 AI 模型</h2>
+      <p color="#ff0000">（*平台新用户的活动*）</p>
+      <a class="btn btn-primary btn-lg" href="https://1.demo.daocloud.cn/">开启AI探索之旅 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><img src="image/logo.svg" alt="DaoCloud logo"></div>
+        <p class="footer-desc">一站式 AI 模型 API 平台，统一接入、统一计费、统一运维，让模型接入更简单。</p>
+      </div>
+      <div>
+        <h5>产品</h5>
+        <a href="#models">模型广场</a>
+        <a href="#pricing">价格</a>
+        <a href="https://1.demo.daocloud.cn/">工作台</a>
+      </div>
+      <div>
+        <h5>开发者</h5>
+        <a href="https://docs.daocloud.io/dce/">产品文档</a>
+      </div>
+      <div>
+        <h5>公司</h5>
+        <a href="https://daocloud.io/about/about/index.html">关于我们</a>
+        <a href="https://daocloud.io/about/contact/index.html">联系我们</a>
+        <a href="#">服务条款</a>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 DaoCloud. 保留所有权利。</div>
+  </div>
+</footer>
+
+<script>
+const models = [
+  { vendor: "DeepSeek", name: "DeepSeek V4 Pro", id: "deepseek-v4-pro", caps: ["Text", "Image"], ctx: "1M", out: "128K", date: "2026-11-20", in: 4.0, outP: 16.0, cache: 0.4, color: "#4f7cff", desc: "旗舰推理模型，数学与代码能力顶尖，支持深度思考模式，适合复杂 Agent 任务。" },
+  { vendor: "DeepSeek", name: "DeepSeek V4 Flash", id: "deepseek-v4-flash", caps: ["Text"], ctx: "512K", out: "64K", date: "2026-11-20", in: 0.8, outP: 3.2, cache: 0.08, color: "#6d94ff", desc: "轻量高速版本，日常任务性价比之选，适合高频调用与大规模部署场景。" },
+  { vendor: "Alibaba", name: "Qwen4 Max", id: "qwen4-max", caps: ["Text", "Image", "Video"], ctx: "1M", out: "128K", date: "2026-10-08", in: 9.98, outP: 29.93, cache: 0.50, color: "#a06bff", desc: "通义千问最新旗舰，多模态能力全面，长上下文处理与工具调用表现优异。" },
+  { vendor: "Moonshot", name: "Kimi K3.1 Pro", id: "kimi-k3.1-pro", caps: ["Text", "Image", "Video"], ctx: "1M", out: "131K", date: "2026-10-23", in: 14.0, outP: 70.0, cache: 1.4, color: "#2dd4a7", desc: "Moonshot 旗舰开放权重多模态推理模型，面向长周期编程、3D 创作与金融研究。" },
+  { vendor: "Z.ai", name: "GLM-5.4", id: "glm-5.4", caps: ["Text", "Image", "Video"], ctx: "1M", out: "131K", date: "2026-11-23", in: 9.8, outP: 30.8, cache: 1.82, color: "#ff6b9d", desc: "智谱首款 Loop Transformer 旗舰，新增视觉理解，编程拓展到视频与 3D 建模。" },
+  { vendor: "MiniMax", name: "MiniMax M3", id: "minimax-m3", caps: ["Text"], ctx: "512K", out: "64K", date: "2026-09-15", in: 1.5, outP: 6.0, cache: 0.15, color: "#ffb84f", desc: "高性价比通用模型，中文创作与对话能力出色，响应速度快。" },
+];
+
+const grid = document.getElementById("modelGrid");
+models.forEach(m => {
+  grid.innerHTML += `
+  <div class="model-card">
+    <div class="model-top">
+      <div class="model-avatar" style="background:${m.color}22;color:${m.color}">${m.vendor[0]}</div>
+      <div>
+        <div class="model-name">${m.name}</div>
+        <div class="model-id">${m.id}</div>
+      </div>
+    </div>
+    <div class="model-tags">
+      ${m.caps.map(c => `<span class="tag cap">${c}</span>`).join("")}
+      <span class="tag">上下文 ${m.ctx}</span>
+      <span class="tag">${m.date}</span>
+    </div>
+    <div class="model-desc">${m.desc}</div>
+    <div class="price-row">
+      <div class="p">输入<b>¥${m.in.toFixed(2)}<i> /M</i></b></div>
+      <div class="p">输出<b>¥${m.outP.toFixed(2)}<i> /M</i></b></div>
+      <div class="p">缓存<b style="color:var(--green)">¥${m.cache.toFixed(2)}<i> /M</i></b></div>
+    </div>
+  </div>`;
+});
+
+const tbody = document.getElementById("priceBody");
+models.forEach(m => {
+  tbody.innerHTML += `
+  <tr>
+    <td>${m.vendor}</td>
+    <td><span class="code">${m.id}</span></td>
+    <td class="price">¥${m.in.toFixed(3)}</td>
+    <td class="price">¥${m.outP.toFixed(3)}</td>
+    <td class="price" style="color:var(--green)">¥${m.cache.toFixed(3)}</td>
+  </tr>`;
+});
+
+// code tabs
+document.querySelectorAll(".code-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".code-tab").forEach(t => t.classList.remove("active"));
+    document.querySelectorAll(".code-body pre").forEach(p => p.classList.remove("active"));
+    tab.classList.add("active");
+    document.querySelector(`.code-body pre[data-lang="${tab.dataset.lang}"]`).classList.add("active");
+  });
+});
+
+// FAQ accordion
+document.querySelectorAll(".faq-q").forEach(q => {
+  q.addEventListener("click", () => {
+    const item = q.parentElement;
+    const ans = item.querySelector(".faq-a");
+    const open = item.classList.toggle("open");
+    ans.style.maxHeight = open ? ans.scrollHeight + "px" : "0";
+  });
+});
+</script>
+</body>
+</html>
