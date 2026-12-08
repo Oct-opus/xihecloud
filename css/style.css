@@ -22,7 +22,15 @@
     --nav-bg: rgba(11,14,20,.8);
     --code-bg: rgba(13,17,32,.68);
   }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
 
+@media (forced-colors: none) {
+  :root[data-theme] {
+    scrollbar-color: var(--text-2) var(--bg);
+  }
+}
   :root[data-theme="light"] {
     color-scheme: light;
     --bg: #fff;
