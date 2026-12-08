@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="98.75" height="57" viewBox="0 0 98.75 57" role="img" aria-labelledby="title">
+  <title id="title">XIHE CORE</title>
+  <g fill="none" stroke="#fff" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="miter">
+    <path transform="translate(11 0)" fill="#fff" stroke="none" d="M0 20.4 H3.815 L4.25 22.731 4.685 20.4 H8.5 L6.1575 32.95 8.5 45.5 H4.685 L4.25 43.169 3.815 45.5 H0 L2.3425 32.95 Z" />
+    <path d="M22.875 20.4 V45.5" />
+    <path transform="translate(26.25 0)" d="M1.875 20.4 V45.5 M6.625 20.4 V45.5 M1.875 32.95 H6.625" />
+    <path transform="translate(36.25 0)" d="M8.5 22.275 H1.875 V43.625 H8.5 M1.875 32.95 H8" />
+    <path transform="translate(49.25 0)" d="M6.625 30.95 V24.075 A2.2 2.2 0 0 0 4.425 21.875 H4.075 A2.2 2.2 0 0 0 1.875 24.075 V41.825 A2.2 2.2 0 0 0 4.075 44.025 H4.425 A2.2 2.2 0 0 0 6.625 41.825 V34.95" />
+    <rect x="61.125" y="21.875" width="4.75" height="22.15" rx="2.2" stroke="#ff7a1a" />
+    <path transform="translate(69.25 0)" d="M1.875 45.5 V22.275 H4.425 A2.2 2.2 0 0 1 6.625 24.475 V30.75 A2.2 2.2 0 0 1 4.425 32.95 H1.875 M4.125 32.95 A2.5 2.5 0 0 1 6.625 35.45 V45.5" />
+    <path transform="translate(79.25 0)" d="M8.5 22.275 H1.875 V43.625 H8.5 M1.875 32.95 H8" />
+  </g>
+</svg>

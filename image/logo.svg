@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 84" fill="currentColor" role="img" aria-labelledby="title">
+  <title id="title">曦和创芯图标</title>
+  <style>
+    svg { color: #0b2545; }
+    @media (prefers-color-scheme: dark) {
+      svg { color: #fff; }
+    }
+  </style>
+  <path d="M28 6 4 22v41l24 15V61l-8-7V30l8-7Z"/>
+  <path d="m54 3 30 18v42L54 81V65l14-11V30L54 19Z"/>
+  <path fill="#ff7a1a" d="m44 25 17.5 17L44 60 26.5 42Z"/>
+</svg>

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全部模型 | XIHE CORE</title>
+<link rel="stylesheet" href="../css/style.css">
+<script src="../json/home-theme.js"></script>
+</head>
+<body class="model-catalog">
+<canvas id="tech-canvas" aria-hidden="true"></canvas>
+<nav>
+  <div class="container nav-inner">
+    <a href="../index.html" class="logo" aria-label="返回主页"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258.09266409 84" fill="currentColor" role="img" aria-label="XIHE CORE" focusable="false" width="258.09266409" height="84">
+  <path class="wing-left" d="M28 6 4 22v41l24 15V61l-8-7V30l8-7Z" />
+  <path class="wing-right" d="m54 3 30 18v42L54 81V65l14-11V30L54 19Z" />
+  <path class="cta-diamond" fill="#ff7a1a" d="m44 25 17.5 17L44 60 26.5 42Z" />
+  <g fill="none" stroke="currentColor" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="miter" transform="translate(100 16) scale(2.0077220077220077) translate(-11 -20)">
+    <path transform="translate(11 0)" fill="currentColor" stroke="none" d="M0 20.4 H3.815 L4.25 22.731 4.685 20.4 H8.5 L6.1575 32.95 8.5 45.5 H4.685 L4.25 43.169 3.815 45.5 H0 L2.3425 32.95 Z" />
+    <path d="M22.875 20.4 V45.5" />
+    <path transform="translate(26.25 0)" d="M1.875 20.4 V45.5 M6.625 20.4 V45.5 M1.875 32.95 H6.625" />
+    <path transform="translate(36.25 0)" d="M8.5 22.275 H1.875 V43.625 H8.5 M1.875 32.95 H8" />
+    <path transform="translate(49.25 0)" d="M6.625 30.95 V24.075 A2.2 2.2 0 0 0 4.425 21.875 H4.075 A2.2 2.2 0 0 0 1.875 24.075 V41.825 A2.2 2.2 0 0 0 4.075 44.025 H4.425 A2.2 2.2 0 0 0 6.625 41.825 V34.95" />
+    <rect class="logo-o" x="61.125" y="21.875" width="4.75" height="22.15" rx="2.2" stroke="#ff7a1a" />
+    <path transform="translate(69.25 0)" d="M1.875 45.5 V22.275 H4.425 A2.2 2.2 0 0 1 6.625 24.475 V30.75 A2.2 2.2 0 0 1 4.425 32.95 H1.875 M4.125 32.95 A2.5 2.5 0 0 1 6.625 35.45 V45.5" />
+    <path transform="translate(79.25 0)" d="M8.5 22.275 H1.875 V43.625 H8.5 M1.875 32.95 H8" />
+  </g>
+</svg></a>
+    <div class="nav-links">
+      <a href="../index.html#models">模型广场</a>
+      <a href="../index.html#pricing">价格对比</a>
+      <a href="doc.html">产品文档</a>
+      <a href="../index.html#faq">常见问题</a>
+    </div>
+    <div class="nav-actions">
+      <button type="button" id="theme-toggle" class="btn btn-outline" aria-label="切换到浅色模式" title="切换到浅色模式">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <g class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+          <path class="theme-moon" d="M20.5 13.2A8.8 8.8 0 0 1 10.8 3.5a9 9 0 1 0 9.7 9.7Z"/>
+        </svg>
+      </button>
+      <a class="btn btn-primary" href="workbench.html">登录</a>
+    </div>
+  </div>
+</nav>
+<main>
+  <div class="hero catalog-hero"><div class="container">
+    <a class="back-home" href="../index.html">← 返回主页</a>
+    <h1>全部<span>模型</span></h1>
+    <p>价格单位为人民币元 / 百万 Token</p>
+  </div></div>
+  <div class="container catalog-content">
+  <div class="controls">
+    <input type="search" id="query" aria-label="搜索模型或厂商" placeholder="搜索模型名称或厂商">
+    <select id="vendor" aria-label="按厂商筛选"><option value="">全部厂商</option></select>
+  </div>
+  <p id="count" role="status"></p>
+  <div class="model-grid" id="cards"></div>
+  <button id="clear" class="btn btn-outline" hidden>清除筛选</button>
+  <div class="pages" id="pages" role="navigation" aria-label="模型分页" hidden>
+    <button id="previous" class="btn btn-outline">上一页</button>
+    <span id="position"></span>
+    <button id="next" class="btn btn-outline">下一页</button>
+  </div>
+  </div>
+</main>
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 258.09266409 84" fill="currentColor" role="img" aria-label="XIHE CORE" focusable="false" width="258.09266409" height="84">
+  <path class="wing-left" d="M28 6 4 22v41l24 15V61l-8-7V30l8-7Z" />
+  <path class="wing-right" d="m54 3 30 18v42L54 81V65l14-11V30L54 19Z" />
+  <path class="cta-diamond" fill="#ff7a1a" d="m44 25 17.5 17L44 60 26.5 42Z" />
+  <g fill="none" stroke="currentColor" stroke-width="3.75" stroke-linecap="butt" stroke-linejoin="miter" transform="translate(100 16) scale(2.0077220077220077) translate(-11 -20)">
+    <path transform="translate(11 0)" fill="currentColor" stroke="none" d="M0 20.4 H3.815 L4.25 22.731 4.685 20.4 H8.5 L6.1575 32.95 8.5 45.5 H4.685 L4.25 43.169 3.815 45.5 H0 L2.3425 32.95 Z" />
+    <path d="M22.875 20.4 V45.5" />
+    <path transform="translate(26.25 0)" d="M1.875 20.4 V45.5 M6.625 20.4 V45.5 M1.875 32.95 H6.625" />
+    <path transform="translate(36.25 0)" d="M8.5 22.275 H1.875 V43.625 H8.5 M1.875 32.95 H8" />
+    <path transform="translate(49.25 0)" d="M6.625 30.95 V24.075 A2.2 2.2 0 0 0 4.425 21.875 H4.075 A2.2 2.2 0 0 0 1.875 24.075 V41.825 A2.2 2.2 0 0 0 4.075 44.025 H4.425 A2.2 2.2 0 0 0 6.625 41.825 V34.95" />
+    <rect class="logo-o" x="61.125" y="21.875" width="4.75" height="22.15" rx="2.2" stroke="#ff7a1a" />
+    <path transform="translate(69.25 0)" d="M1.875 45.5 V22.275 H4.425 A2.2 2.2 0 0 1 6.625 24.475 V30.75 A2.2 2.2 0 0 1 4.425 32.95 H1.875 M4.125 32.95 A2.5 2.5 0 0 1 6.625 35.45 V45.5" />
+    <path transform="translate(79.25 0)" d="M8.5 22.275 H1.875 V43.625 H8.5 M1.875 32.95 H8" />
+  </g>
+</svg></div>
+        <p class="footer-desc">一站式 AI 模型 API 平台，统一接入、统一计费、统一运维，让模型接入更简单。</p>
+      </div>
+      <div>
+        <h5>产品</h5>
+        <a href="../index.html#models">模型广场</a>
+        <a href="../index.html#pricing">价格</a>
+        <a href="workbench.html">工作台</a>
+      </div>
+      <div>
+        <h5>开发者</h5>
+        <a href="doc.html">产品文档</a>
+      </div>
+      <div>
+        <h5>公司</h5>
+        <a href="about.html">关于我们</a>
+        <a href="contact.html">联系我们</a>
+        
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 <strong class="brand-name">XIHE CORE</strong>. 保留所有权利。</div>
+  </div>
+</footer>
+<script src="../json/pricing-fallback.js"></script>
+<script src="../json/model-profiles.js"></script>
+<script src="../json/catalog.js"></script>
+<script src="../json/marquee.js"></script>
+</body>
+</html>

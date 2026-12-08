@@ -1,0 +1,344 @@
+[
+  {
+    "vendor": "智谱",
+    "model": "GLM-5.3",
+    "condition": "",
+    "input_price": 8.0,
+    "output_price": 28.0,
+    "cache_hit_price": 2.0,
+    "model_id": 1
+  },
+  {
+    "vendor": "智谱",
+    "model": "GLM-5.3-Flash",
+    "condition": "",
+    "input_price": 0.8,
+    "output_price": 2.8,
+    "cache_hit_price": 0.23,
+    "model_id": 2
+  },
+  {
+    "vendor": "智谱",
+    "model": "GLM-5.3-FlashX",
+    "condition": "",
+    "input_price": 2.0,
+    "output_price": 7.0,
+    "cache_hit_price": 0.57,
+    "model_id": 3
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen4-max",
+    "condition": "",
+    "input_price": 10.0,
+    "output_price": 30.0,
+    "cache_hit_price": 0.5,
+    "model_id": 4
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.8-max",
+    "condition": "隐式缓存",
+    "input_price": 12.0,
+    "output_price": 36.0,
+    "cache_hit_price": 1.5,
+    "model_id": 5
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.8-max",
+    "condition": "显式缓存",
+    "input_price": 12.0,
+    "output_price": 36.0,
+    "cache_hit_price": 1.0,
+    "model_id": 6
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.8-flash",
+    "condition": "",
+    "input_price": 0.8,
+    "output_price": 2.7,
+    "cache_hit_price": 0.1,
+    "model_id": 7
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-max",
+    "condition": "隐式缓存",
+    "input_price": 12.0,
+    "output_price": 36.0,
+    "cache_hit_price": 2.4,
+    "model_id": 8
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-plus",
+    "condition": "隐式缓存 · 输入<=256k",
+    "input_price": 2.0,
+    "output_price": 8.0,
+    "cache_hit_price": 0.4,
+    "model_id": 9
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-plus",
+    "condition": "隐式缓存 · 256k<输入<=1m",
+    "input_price": 6.0,
+    "output_price": 24.0,
+    "cache_hit_price": 1.2,
+    "model_id": 9
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-flash",
+    "condition": "隐式缓存 · 输入<=32k",
+    "input_price": 0.2,
+    "output_price": 0.8,
+    "cache_hit_price": 0.04,
+    "model_id": 10
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-flash",
+    "condition": "隐式缓存 · 32k<输入<=256k",
+    "input_price": 0.6,
+    "output_price": 2.4,
+    "cache_hit_price": 0.12,
+    "model_id": 10
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-flash",
+    "condition": "隐式缓存 · 256k<输入<=1m",
+    "input_price": 1.2,
+    "output_price": 4.8,
+    "cache_hit_price": 0.24,
+    "model_id": 10
+  },
+  {
+    "vendor": "字节",
+    "model": "doubao-seed-2.1-pro",
+    "condition": "",
+    "input_price": 6.0,
+    "output_price": 30.0,
+    "cache_hit_price": 1.2,
+    "model_id": 11
+  },
+  {
+    "vendor": "字节",
+    "model": "doubao-seed-2.1-turbo",
+    "condition": "",
+    "input_price": 3.0,
+    "output_price": 15.0,
+    "cache_hit_price": 0.6,
+    "model_id": 12
+  },
+  {
+    "vendor": "deepseek",
+    "model": "deepseek-v4-pro",
+    "condition": "闲时",
+    "input_price": 4.5,
+    "output_price": 13.5,
+    "cache_hit_price": 0.15,
+    "model_id": 13
+  },
+  {
+    "vendor": "deepseek",
+    "model": "deepseek-v4-pro",
+    "condition": "高峰",
+    "input_price": 9.0,
+    "output_price": 27.0,
+    "cache_hit_price": 0.3,
+    "model_id": 13
+  },
+  {
+    "vendor": "deepseek",
+    "model": "deepseek-flash",
+    "condition": "闲时",
+    "input_price": 1.0,
+    "output_price": 4.0,
+    "cache_hit_price": 0.02,
+    "model_id": 14
+  },
+  {
+    "vendor": "deepseek",
+    "model": "deepseek-flash",
+    "condition": "高峰",
+    "input_price": 2.0,
+    "output_price": 8.0,
+    "cache_hit_price": 0.04,
+    "model_id": 14
+  },
+  {
+    "vendor": "月之暗面",
+    "model": "kimi-k3.1-pro",
+    "condition": "",
+    "input_price": 13.0,
+    "output_price": 68.0,
+    "cache_hit_price": 1.3,
+    "model_id": 15
+  },
+  {
+    "vendor": "月之暗面",
+    "model": "kimi-k3.1-pro-highspeed",
+    "condition": "",
+    "input_price": 26.0,
+    "output_price": 136.0,
+    "cache_hit_price": 1.3,
+    "model_id": 16
+  },
+  {
+    "vendor": "月之暗面",
+    "model": "kimi-k3",
+    "condition": "",
+    "input_price": 20.0,
+    "output_price": 100.0,
+    "cache_hit_price": 2.0,
+    "model_id": 17
+  },
+  {
+    "vendor": "腾讯",
+    "model": "Hy4",
+    "condition": "",
+    "input_price": 6.0,
+    "output_price": 18.0,
+    "cache_hit_price": 0.3,
+    "model_id": 18
+  },
+  {
+    "vendor": "腾讯",
+    "model": "Hy4 Flash",
+    "condition": "",
+    "input_price": 0.5,
+    "output_price": 2.0,
+    "cache_hit_price": 0.02,
+    "model_id": 19
+  },
+  {
+    "vendor": "阶跃星辰",
+    "model": "step-5-preview",
+    "condition": "",
+    "input_price": 7.0,
+    "output_price": 20.0,
+    "cache_hit_price": 0.7,
+    "model_id": 20
+  },
+  {
+    "vendor": "阶跃星辰",
+    "model": "step-3.7-flash",
+    "condition": "",
+    "input_price": 1.35,
+    "output_price": 8.1,
+    "cache_hit_price": 0.27,
+    "model_id": 21
+  },
+  {
+    "vendor": "阶跃星辰",
+    "model": "step-3.5-flash",
+    "condition": "",
+    "input_price": 0.7,
+    "output_price": 2.1,
+    "cache_hit_price": 0.14,
+    "model_id": 22
+  },
+  {
+    "vendor": "minimax",
+    "model": "MiniMax-M3(标准)",
+    "condition": "输入<=512k",
+    "input_price": 2.1,
+    "output_price": 8.4,
+    "cache_hit_price": 0.42,
+    "model_id": 23
+  },
+  {
+    "vendor": "minimax",
+    "model": "MiniMax-M3(标准)",
+    "condition": "512k<输入",
+    "input_price": 4.2,
+    "output_price": 16.8,
+    "cache_hit_price": 0.84,
+    "model_id": 23
+  },
+  {
+    "vendor": "minimax",
+    "model": "MiniMax-M3(优先准入)",
+    "condition": "输入<=512k",
+    "input_price": 3.15,
+    "output_price": 12.6,
+    "cache_hit_price": 0.63,
+    "model_id": 24
+  },
+  {
+    "vendor": "minimax",
+    "model": "MiniMax-M3(优先准入)",
+    "condition": "512k<输入",
+    "input_price": 6.3,
+    "output_price": 25.2,
+    "cache_hit_price": 1.26,
+    "model_id": 24
+  },
+  {
+    "vendor": "minimax",
+    "model": "MiniMax-M3.1-Flash",
+    "condition": "",
+    "input_price": 1.0,
+    "output_price": 4.0,
+    "cache_hit_price": 0.1,
+    "model_id": 25
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-max",
+    "condition": "显式缓存",
+    "input_price": 12.0,
+    "output_price": 36.0,
+    "cache_hit_price": 1.2,
+    "model_id": 26
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-plus",
+    "condition": "显式缓存 · 输入<=256k",
+    "input_price": 2.0,
+    "output_price": 8.0,
+    "cache_hit_price": 0.2,
+    "model_id": 27
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-plus",
+    "condition": "显式缓存 · 256k<输入<=1m",
+    "input_price": 6.0,
+    "output_price": 24.0,
+    "cache_hit_price": 0.6,
+    "model_id": 27
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-flash",
+    "condition": "显式缓存 · 输入<=32k",
+    "input_price": 0.2,
+    "output_price": 0.8,
+    "cache_hit_price": 0.02,
+    "model_id": 28
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-flash",
+    "condition": "显式缓存 · 32k<输入<=256k",
+    "input_price": 0.6,
+    "output_price": 2.4,
+    "cache_hit_price": 0.06,
+    "model_id": 28
+  },
+  {
+    "vendor": "阿里",
+    "model": "qwen3.7-flash",
+    "condition": "显式缓存 · 256k<输入<=1m",
+    "input_price": 1.2,
+    "output_price": 4.8,
+    "cache_hit_price": 0.12,
+    "model_id": 28
+  }
+]
