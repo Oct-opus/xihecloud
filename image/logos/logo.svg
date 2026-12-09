@@ -6,7 +6,9 @@
       svg { color: #fff; }
     }
   </style>
-  <path d="M28 6 4 22v41l24 15V61l-8-7V30l8-7Z"/>
-  <path d="m54 3 30 18v42L54 81V65l14-11V30L54 19Z"/>
-  <path fill="#ff7a1a" d="m44 25 17.5 17L44 60 26.5 42Z"/>
+  <g transform="translate(44 42) scale(0.3594470046) translate(-269.25 -175.5)">
+    <path d="M255 67 156.5 124v97L255 284v-47l-52-36v-52l52-34Z"/>
+    <path d="M317.5 99 382 139v76l-72 44v-45l33.5-22v-30l-26-16Z"/>
+    <path fill="#ff7a1a" d="m273.5 131.5 44.5 44.5-44.5 44.5-44.5-44.5Z"/>
+  </g>
 </svg>
